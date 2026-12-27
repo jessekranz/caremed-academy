@@ -1,0 +1,31 @@
+# Weekly update pull requests, grouped (one for Python, one for GitHub Actions), like the other CareMed
+# repos (donkeyvan, bambam, caremedridesweb, caremedrides-infra). Nothing merges by itself.
+version: 2
+updates:
+  # requirements.txt uses version ranges: Dependabot raises an upper bound only when a new release
+  # falls outside it, and Dependabot alerts still flag vulnerable versions inside a range.
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+    open-pull-requests-limit: 10
+    commit-message:
+      prefix: "chore(deps):"
+    groups:
+      python-dependencies:
+        patterns: ["*"]
+
+  # Actions used by .github/workflows/pages.yml.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+    commit-message:
+      prefix: "chore(ci):"
+    groups:
+      github-actions:
+        patterns: ["*"]
